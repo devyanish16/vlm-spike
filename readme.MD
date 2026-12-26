@@ -86,7 +86,7 @@ This repository contains a **from-scratch PyTorch implementation** of a custom V
 ```txt
 ├── model_gemma.py               # Core model components: Gemma decoder, attention, MLP
 ├── processing_paligemma.py     # Processor: image + text token prep
-├── test_inference.py           # Inference runner with Fire CLI
+├── inference.py                # Inference runner with Fire CLI
 ├── utils.py                    # HF model loader or helper functions
 ├── launch_inference.sh         # Shell script for CLI testing
 ├── vlm_paligemma_model.png     # Architecture diagram
@@ -112,6 +112,35 @@ pip install torch torchvision transformers fire pillow
 
 ---
 
+## ▶️ Run the Project
+
+The inference runner expects a local PaliGemma checkpoint directory containing
+`config.json`, tokenizer files, and `.safetensors` model weights.
+
+```bash
+python inference.py \
+  --model_path "/path/to/paligemma-checkpoint" \
+  --prompt "Describe this image." \
+  --image_file_path "/path/to/image.jpg" \
+  --max_tokens_to_generate 100 \
+  --temperature 0.8 \
+  --top_p 0.9 \
+  --do_sample False \
+  --only_cpu True
+```
+
+Set `--only_cpu False` to use CUDA when available, or MPS on supported Apple
+hardware. The script prints the prompt followed by the generated response.
+
+### Example use case
+
+Use this project as a visual question-answering backend: upload an image and
+send a prompt such as `"What objects are visible?"`. The image is converted to
+visual tokens, combined with the prompt, and passed through the custom
+PaliGemma model to produce a text answer.
+
+---
+
 
 
 
@@ -132,10 +161,3 @@ This project is heavily inspired by Google DeepMind's **PaliGemma** Vision-Langu
 This project is currently unlicensed. Feel free to fork and experiment for educational purposes. Contact the author if you plan to use this commercially.
 
 ---
-
-## 🔖 Author
-
-**Dhruv Panchal**
-[GitHub](https://github.com/panchaldhruv27223)
-
-Feel free to star ⭐ this repo if you find it useful!

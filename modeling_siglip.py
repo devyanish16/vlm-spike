@@ -227,4 +227,4 @@ class SiglipVisionModel(Module):
 
 
 if __name__ == "__main__":
-    print("Dhruv It is working fine")
+    print("SigLIP model is working")
