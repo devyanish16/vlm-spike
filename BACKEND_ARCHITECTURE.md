@@ -77,7 +77,7 @@ one model variant.
 
 ### 1. Load model and tokenizer
 
-`inference.py` calls `load_hf_model()`:
+`VLMInference` in `inference.py` calls `load_hf_model()`:
 
 1. Load the tokenizer with `AutoTokenizer`.
 2. Read `config.json`.
@@ -131,7 +131,7 @@ The resulting sequence has this shape:
 
 ### 6. Generate the answer
 
-`GemmaForCausalLM` produces logits for the next token. `inference.py` then:
+`GemmaForCausalLM` produces logits for the next token. `VLMInference.generate()` then:
 
 1. Uses greedy decoding or top-p sampling.
 2. Appends the selected token.
@@ -151,7 +151,8 @@ Python CLI
     -> print answer
 ```
 
-The model is loaded once per process and inference is synchronous.
+The model is loaded once by `VLMInference` and inference is synchronous.
+The same object can be reused for multiple requests.
 
 ## Future HTTP backend boundary
 

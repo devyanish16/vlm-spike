@@ -68,7 +68,7 @@ boundary, see [Backend Architecture](BACKEND_ARCHITECTURE.md).
 
 ## 📤 Inference Flow
 
-### Entry: `test_inference()`
+### Entry: `VLMInference.generate()`
 - Accepts: prompt, image path, tokenizer, model, and generation config
 - Flow:
   1. Preprocess input via `PaliGemmaProcessor`
