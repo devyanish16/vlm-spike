@@ -17,6 +17,8 @@ This repository contains a **from-scratch PyTorch implementation** of a custom V
 
 ![Architecture Diagram](vlm_paligemma_model.png)
 
+For the complete backend flow, model roles, checkpoint loading, and future API
+boundary, see [Backend Architecture](BACKEND_ARCHITECTURE.md).
 
 ---
 
